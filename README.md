@@ -1,0 +1,25 @@
+# GameMaker Import Module Tests
+
+Autowork tests for the Blazium `gamemaker_import` editor module.
+
+Recognizes a tiny GameMaker project and writes project.godot.
+
+GameMaker is the intellectual property of YoYo Games Ltd. Blazium is not affiliated with, sponsored by, or endorsed by YoYo Games Ltd.
+
+## Run locally
+
+Build an editor from `RandomOfNoWhere/blazium` branch `import-gamemaker`:
+
+```bash
+python -m SCons platform=linuxbsd target=editor debug_symbols=no tests=no module_autowork_enabled=yes module_gamemaker_import_enabled=yes -j$(nproc)
+```
+
+From this folder:
+
+```bash
+../blazium/bin/blazium.linuxbsd.editor.x86_64 --headless --editor --path . -s run_tests.gd
+```
+
+`--editor` is required. The importer registers when the editor starts, and the tests call `ProjectImportService`.
+
+The released Blazium 0.9.83 editor does not contain this module. CI builds `import-gamemaker` from https://github.com/RandomOfNoWhere/blazium. That branch is the Godot 4.3 line (`blazium-dev` plus the import commits). The Godot 4.8 line does not have this module yet.
